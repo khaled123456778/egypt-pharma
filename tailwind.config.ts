@@ -22,6 +22,8 @@ const config: Config = {
       fontFamily: {
         main: ["Plus Jakarta Sans", "sans-serif"],
         body: ["Inter", "sans-serif"],
+        bree: ["'Bree Serif'", "Georgia", "serif"],
+        montserrat: ["'Montserrat'", "Arial", "sans-serif"],
       },
       maxWidth: {
         container: "1280px",

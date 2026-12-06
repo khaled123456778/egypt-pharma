@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import ClientsCarousel from "@/components/ClientsCarousel";
+import FactoryFacadesSection from "@/components/FactoryFacadesSection";
 
 export default function HomePage() {
   const latestArticles = [
@@ -42,21 +43,21 @@ export default function HomePage() {
     },
     {
       id: 3,
-      title: "حكمة اليوم: فلسفة الجودة والسلامة",
+      title: "حكمة اليوم",
       category: "ثقافة الشركة",
       date: "ديسمبر 2025",
       excerpt: "“الفرق بين العادي والاستثنائي هو ذلك الجهد الإضافي الصغير.” التزامنا بمعايير الجودة الصارمة في تصنيع أغطية الأدوية هو ما يمنح شركاءنا راحة البال التامة.",
       slug: "/blog",
-      image: "/images/gallery/lectures/محاضرة-أكتوبر-2025-scaled.jpg",
+      image: "/images/blog/wisdom-today.jpg",
     },
     {
       id: 4,
-      title: "الموظف المثالي الناجح والولاء المؤسسي",
+      title: "الموظف المثالي الناجح",
       category: "تطوير الكوادر",
       date: "ديسمبر 2025",
-      excerpt: "(الأمانة، الإخلاص، الولاء والانتماء) ملخص المحاضرة التوعوية الدورية بمصنع العاشر من رمضان لترسيخ أعلى معايير الانضباط ومراقبة جودة خطوط الإنتاج.",
+      excerpt: "(الأمانة، الإخلاص، الولاء والانتماء) محاضرة بالمصنع لجميع العاملين بمدينة العاشر من رمضان لترسيخ أعلى معايير الانضباط ومراقبة جودة خطوط الإنتاج.",
       slug: "/blog",
-      image: "/images/gallery/lectures/محاضرة-ديسمبر-2025-scaled.jpg",
+      image: "/images/blog/مواصفات-الموظف-المثالي.png",
     },
   ];
 
@@ -83,23 +84,23 @@ export default function HomePage() {
               <div className="w-16 h-1 bg-sky-600 rounded mb-6" />
               
               <p className="text-lg sm:text-xl font-medium text-slate-800 mb-4 leading-relaxed">
-                Egypt Pharma for Pharmaceutical Industries Accessories, founded on 18th June 2000.
+                Egypt Pharma for Pharmaceutical Industries Accessories, was founded on 18th June 2000.
               </p>
               
               <p className="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
-                Established as an Egyptian joint stock company under Law 8 of 1997, operating under
-                the direct supervision and regulations of the <strong>“General Authority for Investment &amp; Free Zones” (GAFI)</strong> and holding <strong>Industrial Development Authority (IDA) License No. 2003/29971</strong>.
-                For more than two decades, we have been setting industrial benchmarks in high-precision closures and packaging accessories.
+                Established as an Egyptian joint stock co. under Law 8 of 1997 &amp; operating under
+                the direct control of <strong>“General Authority for Investment &amp; Free Zones” (GAFI)</strong> and holding <strong>Industrial Development Authority (IDA) License No. 2003/29971</strong>.
+                Full paid capital: <strong>EGP 10,000,000.00</strong>.
               </p>
 
               <ul className="space-y-3 mb-8">
                 <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
                   <CheckCircle2 size={20} className="text-sky-600 shrink-0 mt-0.5" />
-                  <span>Licensed under Egyptian Joint Stock Investment Law 8 of 1997</span>
+                  <span>Egyptian Joint Stock Co. under Law 8 of 1997 (GAFI Regulated)</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
                   <CheckCircle2 size={20} className="text-sky-600 shrink-0 mt-0.5" />
-                  <span>Certified by Industrial Development Authority (IDA Reg: 2003/29971)</span>
+                  <span>Certified by Industrial Development Authority (IDA Reg: 2003/29971) &amp; ISO 9001:2015</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
                   <CheckCircle2 size={20} className="text-sky-600 shrink-0 mt-0.5" />
@@ -107,16 +108,16 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
                   <CheckCircle2 size={20} className="text-sky-600 shrink-0 mt-0.5" />
-                  <span>Clean room manufacturing environment in 10th of Ramadan City</span>
+                  <span>10th of Ramadan City Industrial Plant (Area A6, Plot 86)</span>
                 </li>
               </ul>
 
               <div className="flex flex-wrap items-center gap-4">
                 <Link 
                   href="/about-us" 
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm transition-all shadow-md hover:shadow-sky-500/25"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-pharma-blue hover:bg-pharma-navy text-white font-medium text-sm transition-all shadow-md"
                 >
-                  <span>Read More About Us</span>
+                  <span>Read More</span>
                   <ArrowRight size={16} />
                 </Link>
                 <Link 
@@ -128,16 +129,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Visual Highlight Card with Authentic Factory Backdrop */}
+            {/* Visual Highlight Card with Authentic Factory Facade */}
             <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-slate-700 shadow-2xl min-h-[380px] sm:min-h-[420px] flex flex-col justify-end p-6 sm:p-8 text-white group bg-slate-950">
               <Image
-                src="/images/factory/factory-exterior.jpg"
-                alt="Egypt Pharma 10th of Ramadan Manufacturing Plant Architectural Facade"
+                src="/images/gallery/outside/1a0ef828-9562-4e09-93d1-2dccaf274eff.jpg"
+                alt="Egypt Pharma 10th of Ramadan Manufacturing Plant Main Facade"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-transparent" />
               
               <div className="relative z-10 space-y-3">
                 <div className="flex items-center justify-between">
@@ -149,7 +150,7 @@ export default function HomePage() {
                 </div>
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-300">Headquarters &amp; Industrial Plant</div>
                 <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  Situated in 10th of Ramadan City Industrial Zone (Plot 86, Zone A6), with an authorized nominal capacity of 65+ million certified pharmaceutical closures annually.
+                  Situated in 10th of Ramadan City Industrial Zone (Area A6, Plot 86), with authorized capacity of 450,000 Aluminium Caps/day and 1,000,000 Plastic Caps/day.
                 </p>
                 <div className="p-3 rounded-lg bg-slate-900/80 border border-white/10 text-[11px] text-slate-300 backdrop-blur-sm">
                   <strong className="text-white block mb-0.5">European Raw Materials:</strong>
@@ -160,6 +161,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          SECTION 2B: FACTORY EXTERIOR FACADES SHOWCASE (ALL 25 FACADE VIEWS)
+          ========================================================================= */}
+      <FactoryFacadesSection />
 
       {/* =========================================================================
           SECTION 3: WHAT WE DO (Core Product Lines)
@@ -191,23 +197,23 @@ export default function HomePage() {
             <div className="flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-sky-300 hover:shadow-xl transition-all duration-300 group">
               <div className="relative h-48 w-full bg-slate-900 overflow-hidden">
                 <Image
-                  src="/images/products/cap-28-18-bottles.jpg"
-                  alt="Egypt Pharma 28*18 mm Aluminium P.P. Caps on Medical Bottles"
+                  src="/images/gallery/inside/IMG_5577-scaled.jpg"
+                  alt="Aluminium P.P. Caps 28*18 mm"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-600/90 text-white shadow-md">
-                  Aluminium P.P. Caps
+                  Aluminium
                 </span>
               </div>
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-sky-600 transition-colors">
-                    Aluminium P.P. Caps (28*18 mm)
+                    Aluminium
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    Pilfer-Proof closures produced from premium European Aluminium sheets (Alloy 8011), featuring precision-cut bridge bands for tamper-evidence.
+                    Our P.P. caps of size 28 * 18 mm are produced from special Aluminium alloys for deep drawing quality &amp; coated with hygienic lacquer withstanding sterilizing temperatures up to 130° C.
                   </p>
                 </div>
                 <Link href="/products#aluminium-caps" className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 hover:text-sky-700 mt-auto pt-3 border-t border-slate-100">
@@ -222,7 +228,7 @@ export default function HomePage() {
               <div className="relative h-48 w-full bg-slate-900 overflow-hidden">
                 <Image
                   src="/images/gallery/Disinfection_(34).jpg"
-                  alt="Cleanroom Assembly Tooling for Polyethylene Liners and Gaskets"
+                  alt="Polyethylene Liners & Gaskets"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -234,10 +240,10 @@ export default function HomePage() {
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors">
-                    Polyethylene Liners &amp; Wads
+                    Polyethylene
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    Expanded PE gaskets compliant with European Standards &amp; FDA 21 CFR § 177.1520 regulations for direct medical and pharmaceutical liquid contact.
+                    All materials are in compliance with the European Standards &amp; FDA (Food &amp; Drug Administration USA) regulations, (Materials and articles intended to come into contact with food and pharmaceuticals).
                   </p>
                 </div>
                 <Link href="/products#pe-liners" className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700 mt-auto pt-3 border-t border-slate-100">
@@ -251,23 +257,23 @@ export default function HomePage() {
             <div className="flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-purple-300 hover:shadow-xl transition-all duration-300 group">
               <div className="relative h-48 w-full bg-slate-900 overflow-hidden">
                 <Image
-                  src="/images/products/cap-28-18-single.jpg"
-                  alt="Precision 28*18 mm Single Closure Detail and Thread Finish"
+                  src="/images/gallery/inside/IMG_5648-scaled.jpg"
+                  alt="Polypropylene (Plastic) Caps 28*18 mm"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-600/90 text-white shadow-md">
-                  High-Speed Line
+                  1,000,000 Caps/Day
                 </span>
               </div>
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-purple-600 transition-colors">
-                    Polypropylene Plastic Caps
+                    Polypropylene
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    Installed automated high-speed line dedicated to Polypropylene Caps 28*18 mm, delivering precision torque control and ergonomic opening for patients.
+                    Recently we installed one production line for Polypropylene (Plastic) Caps 28*18, with a production capacity of 1,000,000 Caps / day and tamper-evident bottom ring.
                   </p>
                 </div>
                 <Link href="/products#pp-caps" className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-600 hover:text-purple-700 mt-auto pt-3 border-t border-slate-100">
@@ -457,9 +463,19 @@ export default function HomePage() {
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-4">Years of Industry Leadership</h3>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
                 Over two decades of dedication to the pharmaceutical sector. Our high-precision tooling,
-                automated manufacturing lines, and stringent QA testing have made Egypt Pharma the preferred
-                closure supplier for tier-one drug manufacturers.
+                automated manufacturing lines, and ISO 9001:2015 certified QA testing have made Egypt Pharma the preferred
+                closure supplier for Egypt&apos;s leading pharmaceutical companies.
               </p>
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-white mb-0.5">450K</div>
+                  <div className="text-xs text-slate-400">Aluminium Caps / Day</div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-0.5">1M</div>
+                  <div className="text-xs text-slate-400">Plastic PP Caps / Day</div>
+                </div>
+              </div>
               <Link 
                 href="/about-us" 
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm transition-all shadow-lg hover:shadow-sky-500/25"
@@ -469,22 +485,24 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
-                <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">65M+</div>
-                <div className="text-xs sm:text-sm text-slate-400 leading-snug">Authorized Annual Closure Capacity</div>
-              </div>
-              <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
-                <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 mb-1">100%</div>
-                <div className="text-xs sm:text-sm text-slate-400 leading-snug">European Certified Raw Materials</div>
-              </div>
-              <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
-                <div className="text-3xl sm:text-4xl font-extrabold text-sky-400 mb-1">28*18</div>
-                <div className="text-xs sm:text-sm text-slate-400 leading-snug">Standard P.P. &amp; Plastic Cap Dimensions</div>
-              </div>
-              <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
-                <div className="text-2xl sm:text-3xl font-extrabold text-purple-400 mb-1">FDA / IDA</div>
-                <div className="text-xs sm:text-sm text-slate-400 leading-snug">Contact Safety &amp; Legal Licensing</div>
+            <div className="lg:col-span-6 space-y-4">
+              <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
+                <Image
+                  src="/images/gallery/inside/IMG_5567-scaled.jpg"
+                  alt="Egypt Pharma Gallery - 20 Years of Industry Leadership"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
+                  <span className="px-3 py-1 rounded-full bg-slate-900/85 border border-white/15 font-semibold">
+                    10th of Ramadan Manufacturing Facility
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-sky-600/90 font-bold">
+                    ISO 9001:2015
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -613,7 +631,7 @@ export default function HomePage() {
           <div className="w-full h-[400px] sm:h-[480px] rounded-2xl overflow-hidden border border-slate-200 shadow-lg">
             <iframe
               title="Egypt Pharma Factory Location"
-              src="https://maps.google.com/maps?q=30.236234,31.747923&t=m&z=17&output=embed&iwloc=near"
+              src="https://maps.google.com/maps?q=30.2362323,31.7477862&t=m&z=17&output=embed&iwloc=near"
               className="w-full h-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

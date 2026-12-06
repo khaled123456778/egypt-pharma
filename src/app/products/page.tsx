@@ -144,6 +144,13 @@ export default function ProductsPage() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Banner */}
       <section className="relative py-14 sm:py-20 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white overflow-hidden">
+        <Image
+          src="/images/gallery/inside/IMG_5629-scaled.jpg"
+          alt="Egypt Pharma Production Lines Backdrop"
+          fill
+          priority
+          className="object-cover opacity-20"
+        />
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
@@ -209,11 +216,14 @@ export default function ProductsPage() {
             <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
               <div>
                 <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 mb-3">
-                  Flagship Product
+                  Production capacity: 450,000 Caps/day
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Aluminium P.P. Caps (28*18 mm)</h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                  Pilfer-Proof (P.P.) aluminium closures designed specifically for pharmaceutical glass and PET syrup bottles, dry suspensions, and sterile syrups. Features a precision-slit tamper-evident drop band that separates smoothly upon first twist.
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">P.P Caps (28*18) Aluminium</h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                  Our P.P. caps of size 28 * 18 mm are produced from special Aluminium alloys for deep drawing quality &amp; coated with special hygienic lacquer of suitable thickness, to withstand the drawing process &amp; sterilizing temperature up to <strong>130° C</strong>.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  All materials are in compliance with European Standards &amp; FDA regulations. We produce many colours &amp; any printed trademark or logo requested by our customers (1–2 colours) on the top and/or side of caps, lined with imported foamed Polyethylene / P.V.C. Free Liners to ensure absolute tightness of closure.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
@@ -221,16 +231,16 @@ export default function ProductsPage() {
                     <span className="text-sm font-bold text-slate-800">28.00 mm x 18.00 mm (±0.15mm)</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Base Alloy</span>
-                    <span className="text-sm font-bold text-slate-800">Alloy 8011 H14 / H16 (France / Germany)</span>
+                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Daily Capacity</span>
+                    <span className="text-sm font-bold text-slate-800">450,000 Caps / day (130° C Lacquer)</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Closure Type</span>
-                    <span className="text-sm font-bold text-slate-800">Roll-on Pilfer-Proof (ROPP)</span>
+                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Closure Type &amp; Printing</span>
+                    <span className="text-sm font-bold text-slate-800">ROPP • 1–2 Colours Top &amp;/or Side</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                     <span className="block text-xs text-slate-400 font-semibold mb-0.5">Liner Compatibility</span>
-                    <span className="text-sm font-bold text-slate-800">Expanded PE, Tri-seal, Saranex</span>
+                    <span className="text-sm font-bold text-slate-800">Foamed PE / P.V.C. Free Liners</span>
                   </div>
                 </div>
               </div>
@@ -259,19 +269,40 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            {/* Visual Column with Authentic Product Photo */}
+            {/* Visual Column with Authentic Product Photos */}
             <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-sky-950 p-6 sm:p-8 text-white flex flex-col justify-between space-y-5">
               <div className="relative h-48 sm:h-56 w-full rounded-2xl overflow-hidden border border-white/10 shadow-lg bg-slate-950">
                 <Image
-                  src="/images/products/cap-28-18-bottles.jpg"
-                  alt="Egypt Pharma 28*18 mm Aluminium P.P. Caps Sealed on Glass and PET Bottles"
+                  src="/images/gallery/inside/IMG_5577-scaled.jpg"
+                  alt="Egypt Pharma P.P Caps (28*18) Aluminium"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
                 <span className="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 text-white backdrop-blur-sm border border-white/10">
-                  Original 28*18 mm Caps on Pharma Bottles
+                  Original 28*18 mm Aluminium Caps
                 </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="relative h-24 rounded-xl overflow-hidden border border-white/10 bg-slate-950">
+                  <Image
+                    src="/images/gallery/inside/IMG_5618-scaled.jpg"
+                    alt="Printed Aluminium P.P. Caps"
+                    fill
+                    sizes="20vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative h-24 rounded-xl overflow-hidden border border-white/10 bg-slate-950">
+                  <Image
+                    src="/images/gallery/inside/IMG_5598-scaled.jpg"
+                    alt="Aluminium Cap Deep Drawing Quality"
+                    fill
+                    sizes="20vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               <div>
@@ -279,15 +310,15 @@ export default function ProductsPage() {
                 <div className="space-y-2.5 text-xs text-slate-300">
                   <div className="flex items-start gap-2">
                     <span className="text-sky-400 font-bold">✓</span>
-                    <span><strong>Multi-Color Lithography:</strong> Up to 5 colors top printing with non-toxic, food-grade inks.</span>
+                    <span><strong>Lithography Printing:</strong> 1–2 colours custom logo on top and/or side of caps.</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-sky-400 font-bold">✓</span>
-                    <span><strong>Controlled Bridge Strength:</strong> Bridges break under 1.2 to 1.8 N·m without metal burrs.</span>
+                    <span><strong>Thermal Resistance:</strong> Hygienic lacquer withstands sterilization up to 130° C.</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-sky-400 font-bold">✓</span>
-                    <span><strong>Capping Line Friendly:</strong> Engineered for speeds exceeding +400 bpm.</span>
+                    <span><strong>Production Capacity:</strong> 450,000 Aluminium Caps / day.</span>
                   </div>
                 </div>
               </div>
@@ -389,11 +420,14 @@ export default function ProductsPage() {
             <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
               <div>
                 <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200 mb-3">
-                  Modern Plastic Closures
+                  Capacity: 1,000,000 Caps / day
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Polypropylene (PP) Caps 28*18 mm</h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                  Precision-molded medical grade polypropylene caps featuring fine external knurling for patient-friendly opening and closing. Built with an internal ring or fitted with our pharmaceutical EPE liners for dual-barrier security.
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">P.P Caps (28*18) Plastic</h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                  Recently we installed a high-speed automated production line for <strong>Polypropylene (Plastic) Caps 28*18</strong>, with a daily production capacity of <strong>1,000,000 Caps / day</strong> and two-colour printing on the top.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  All caps are <strong>Tamper-Evident</strong>, fitted with a security ring at the bottom of the cap to prevent tampering with the contents before opening.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
@@ -401,16 +435,16 @@ export default function ProductsPage() {
                     <span className="text-sm font-bold text-slate-800">28 mm Outer Dia. x 18 mm Height</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Raw Material</span>
-                    <span className="text-sm font-bold text-slate-800">Medical Grade PP (USP Class VI)</span>
+                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Daily Capacity</span>
+                    <span className="text-sm font-bold text-slate-800">1,000,000 Caps / day</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Thread Profile</span>
-                    <span className="text-sm font-bold text-slate-800">Standard DIN 6094 / GPI 28-400</span>
+                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Top Printing</span>
+                    <span className="text-sm font-bold text-slate-800">Printing in Two Colours on Top</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Customization</span>
-                    <span className="text-sm font-bold text-slate-800">Embossed logos &amp; Medical Pantone</span>
+                    <span className="block text-xs text-slate-400 font-semibold mb-0.5">Safety Design</span>
+                    <span className="text-sm font-bold text-slate-800">Tamper-Evident Bottom Ring</span>
                   </div>
                 </div>
               </div>
@@ -439,19 +473,40 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            {/* Visual Column with Authentic Single Closure Photo */}
+            {/* Visual Column with Authentic Plastic Closure Photos */}
             <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-purple-950 p-6 sm:p-8 text-white flex flex-col justify-between space-y-5">
               <div className="relative h-48 sm:h-56 w-full rounded-2xl overflow-hidden border border-white/10 shadow-lg bg-slate-950">
                 <Image
-                  src="/images/products/cap-28-18-single.jpg"
-                  alt="Egypt Pharma Precision 28*18 mm Single Closure Detail"
+                  src="/images/gallery/inside/IMG_5648-scaled.jpg"
+                  alt="Egypt Pharma P.P Caps (28*18) Plastic"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
                 <span className="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 text-white backdrop-blur-sm border border-white/10">
-                  Precision 28*18 mm Closure Architecture
+                  Tamper-Evident Plastic Caps (28*18)
                 </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="relative h-24 rounded-xl overflow-hidden border border-white/10 bg-slate-950">
+                  <Image
+                    src="/images/gallery/inside/IMG_5645-scaled.jpg"
+                    alt="Two-colour printed plastic caps"
+                    fill
+                    sizes="20vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative h-24 rounded-xl overflow-hidden border border-white/10 bg-slate-950">
+                  <Image
+                    src="/images/gallery/inside/IMG_5639-scaled.jpg"
+                    alt="Polypropylene cap production batch"
+                    fill
+                    sizes="20vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               <div>
@@ -459,18 +514,56 @@ export default function ProductsPage() {
                 <div className="space-y-2.5 text-xs text-slate-300">
                   <div className="flex items-start gap-2">
                     <span className="text-purple-400 font-bold">✓</span>
-                    <span><strong>Clean Room Injection:</strong> Molded in class-certified cleanroom environments.</span>
+                    <span><strong>High-Speed Output:</strong> 1,000,000 Caps/day dedicated automated line.</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-purple-400 font-bold">✓</span>
-                    <span><strong>Ergonomic Knurling:</strong> 60 vertical ribs providing optimal caregiver grip.</span>
+                    <span><strong>Tamper-Evident Ring:</strong> Bottom security band prevents pre-opening tampering.</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-purple-400 font-bold">✓</span>
-                    <span><strong>Sterilization Ready:</strong> Suitable for EtO and Gamma radiation protocols.</span>
+                    <span><strong>Two-Colour Top Print:</strong> Crisp medical branding on cap crown.</span>
                   </div>
                 </div>
               </div>
+            </div>
+          </article>
+
+          {/* Printing & Bottle Compatibility Section (Original Site Match) */}
+          <article id="printing" className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-md">
+            <div className="lg:col-span-5 relative min-h-[260px] bg-slate-900">
+              <Image
+                src="/images/gallery/inside/In-Side-Factory-55-scaled.jpg"
+                alt="Egypt Pharma Printing & Packaging Line"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-6">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-600/90 text-white">
+                  Printing &amp; Clean Packaging
+                </span>
+              </div>
+            </div>
+            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+              <span className="inline-block w-fit text-xs font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                Printing &amp; Bottle Sizes
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Printing &amp; Packaging Standards</h2>
+              <ul className="space-y-2.5 text-sm sm:text-base text-slate-600">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 size={18} className="text-sky-600 shrink-0 mt-1" />
+                  <span><strong>Bottle Compatibility:</strong> All sizes of Pharmaceutical &amp; Food Glass Bottles (<strong>10 ml – 1000 ml</strong>), including standard <strong>100 ml – 120 ml – 200 ml</strong> bottles.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 size={18} className="text-sky-600 shrink-0 mt-1" />
+                  <span><strong>European Raw Material:</strong> Aluminium Sheets &amp; Liners/Gaskets of very high quality from European sources, mainly <strong>Germany &amp; France</strong>.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 size={18} className="text-sky-600 shrink-0 mt-1" />
+                  <span><strong>Hygienic Packaging:</strong> All our production is packed in corrugated carton boxes inside polyethylene bags, to keep products clean.</span>
+                </li>
+              </ul>
             </div>
           </article>
         </div>
@@ -636,7 +729,7 @@ export default function ProductsPage() {
                 href="/gallery" 
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium text-xs sm:text-sm shadow-md transition-all whitespace-nowrap"
               >
-                <span>View All 188 Facility Photos</span>
+                <span>View Complete Facility Gallery</span>
                 <ArrowRight size={15} />
               </Link>
             </div>

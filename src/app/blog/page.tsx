@@ -4,22 +4,8 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, Search, Calendar, User, Tag, ArrowRight, X, BookOpen, Share2 } from "lucide-react";
-
-interface BlogPost {
-  id: string;
-  title: string;
-  titleEn: string;
-  category: "culture" | "announcements" | "technical";
-  categoryLabel: string;
-  date: string;
-  author: string;
-  readTime: string;
-  excerpt: string;
-  fullContent: string[];
-  bgGradient: string;
-  image?: string;
-}
+import { ChevronRight, ChevronLeft, Search, Calendar, User, Tag, ArrowRight, X, BookOpen, Share2 } from "lucide-react";
+import { ARCHIVED_BLOG_POSTS, BlogPost } from "@/data/blogArchiveData";
 
 const BLOG_POSTS: BlogPost[] = [
   {
@@ -56,6 +42,7 @@ const BLOG_POSTS: BlogPost[] = [
       "نعمل كل يوم بمبدأ 'الإتقان رسالة' لضمان أن كل تشغيلة تغادر مصنعنا بالعاشر من رمضان ترفع اسم الصناعة المصرية وتلبي أرقى المعايير العالمية."
     ],
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)",
+    image: "/images/blog/wisdom-today.jpg",
   },
   {
     id: "p3",
@@ -198,15 +185,23 @@ const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
+const ALL_BLOG_POSTS: BlogPost[] = [...BLOG_POSTS, ...ARCHIVED_BLOG_POSTS];
+const POSTS_PER_PAGE = 12;
+
 export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   const [activePost, setActivePost] = useState<BlogPost | null>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategory]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -231,7 +226,7 @@ export default function BlogPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const filteredPosts = BLOG_POSTS.filter((post) => {
+  const filteredPosts = ALL_BLOG_POSTS.filter((post) => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.titleEn.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -240,6 +235,13 @@ export default function BlogPage() {
       selectedCategory === "all" || post.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedPosts = filteredPosts.slice(
+    (safePage - 1) * POSTS_PER_PAGE,
+    safePage * POSTS_PER_PAGE
+  );
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
@@ -332,58 +334,137 @@ export default function BlogPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredPosts.map((post) => (
-              <article key={post.id} className="flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden hover:shadow-xl hover:border-sky-300 transition-all duration-300">
-                <div
-                  className="relative h-44 flex flex-col justify-end p-5 text-white overflow-hidden group"
-                  style={{ background: post.bgGradient }}
-                >
-                  {post.image && (
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      className="object-cover opacity-35 group-hover:scale-105 transition-transform duration-500"
-                    />
-                  )}
-                  <BookOpen size={36} className="opacity-80 mb-2 relative z-10" />
-                  <span className="absolute top-4 right-4 z-10 text-xs font-semibold bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-white border border-white/20">
-                    {post.categoryLabel}
-                  </span>
-                </div>
-                <div className="flex flex-col flex-1 p-6 justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
-                      <span className="flex items-center gap-1">
-                        <Calendar size={13} /> {post.date}
-                      </span>
-                      <span>•</span>
-                      <span>{post.readTime}</span>
+          <>
+            <div className="flex items-center justify-between text-xs text-slate-500 mb-6">
+              <span>
+                Showing {(safePage - 1) * POSTS_PER_PAGE + 1}–{Math.min(safePage * POSTS_PER_PAGE, filteredPosts.length)} of {filteredPosts.length} articles
+              </span>
+              <span>
+                Page {safePage} of {totalPages}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {paginatedPosts.map((post) => (
+                <article key={post.id} className="flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden hover:shadow-xl hover:border-sky-300 transition-all duration-300">
+                  <div
+                    className="relative h-48 flex flex-col justify-end p-5 text-white overflow-hidden group"
+                    style={{ background: post.bgGradient }}
+                  >
+                    {post.image ? (
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <BookOpen size={36} className="opacity-80 mb-2 relative z-10" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                    <span className="absolute top-3 right-3 z-10 text-xs font-semibold bg-slate-900/75 backdrop-blur-sm px-3 py-1 rounded-full text-white border border-white/20">
+                      {post.categoryLabel}
+                    </span>
+                  </div>
+                  <div className="flex flex-col flex-1 p-6 justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
+                        <span className="flex items-center gap-1">
+                          <Calendar size={13} /> {post.date}
+                        </span>
+                        <span>•</span>
+                        <span>{post.readTime}</span>
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 leading-snug" dir="rtl">
+                        {post.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-semibold text-sky-600 mb-3 line-clamp-1">
+                        {post.titleEn}
+                      </p>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 mb-6" dir="rtl">
+                        {post.excerpt}
+                      </p>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 leading-snug" dir="rtl">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-sky-600 mb-3">
-                      {post.titleEn}
-                    </p>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 mb-6" dir="rtl">
-                      {post.excerpt}
-                    </p>
+                    <div>
+                      <button
+                        onClick={() => setActivePost(post)}
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-sky-600 hover:text-sky-600 text-slate-700 font-medium text-sm transition-all"
+                      >
+                        <span>Read Full Article</span>
+                        <ArrowRight size={16} />
+                      </button>
+                    </div>
                   </div>
-                  <div>
-                    <button
-                      onClick={() => setActivePost(post)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-sky-600 hover:text-sky-600 text-slate-700 font-medium text-sm transition-all"
-                    >
-                      <span>Read Full Article</span>
-                      <ArrowRight size={16} />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Pagination (Matching Original Blog Archive) */}
+            {totalPages > 1 && (
+              <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => {
+                    setCurrentPage((p) => Math.max(1, p - 1));
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <ChevronLeft size={16} />
+                  <span>Previous</span>
+                </button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .filter((p) => p === 1 || p === totalPages || Math.abs(p - safePage) <= 2)
+                  .reduce<(number | "ellipsis")[]>((acc, p, idx, arr) => {
+                    if (idx > 0 && p - (arr[idx - 1] as number) > 1) {
+                      acc.push("ellipsis");
+                    }
+                    acc.push(p);
+                    return acc;
+                  }, [])
+                  .map((item, idx) =>
+                    item === "ellipsis" ? (
+                      <span key={`el-${idx}`} className="px-2 text-slate-400 text-sm">
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={`page-${item}`}
+                        type="button"
+                        onClick={() => {
+                          setCurrentPage(item);
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        className={`w-9 h-9 rounded-lg text-xs sm:text-sm font-bold transition-colors ${
+                          item === safePage
+                            ? "bg-pharma-blue text-white shadow-sm"
+                            : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    )
+                  )}
+
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => {
+                    setCurrentPage((p) => Math.min(totalPages, p + 1));
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <span>Next</span>
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
+          </>
         )}
 
         {/* Article Reader Modal: 100% Full-Screen Backdrop & Truly Centered */}

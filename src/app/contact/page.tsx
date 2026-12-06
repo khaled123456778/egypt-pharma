@@ -113,11 +113,11 @@ function ContactContent() {
                 <MapPin size={24} />
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-base font-bold text-slate-900">Manufacturing Plant</h4>
+                <h4 className="text-base font-bold text-slate-900">Factory (10th of Ramadan)</h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Plot 86, Industrial Zone A6 (Formerly Zone B4), 10th of Ramadan City, Sharqia Governorate, Arab Republic of Egypt.
+                  10th Of Ramadan City - Area A6. Plot 86, Sharkia Governorate, Egypt.
                 </p>
-                <div className="flex items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
                     IDA Reg: 2003/29971
                   </span>
@@ -133,18 +133,36 @@ function ContactContent() {
               </div>
             </div>
 
-            {/* Phone Hotlines */}
+            {/* Phone & Fax Hotlines */}
             <div className="p-6 rounded-2xl bg-white border border-slate-200 flex items-start gap-4 hover:border-sky-300 hover:shadow-md transition-all">
               <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                 <Phone size={24} />
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-base font-bold text-slate-900">Phone &amp; WhatsApp Hotlines</h4>
-                <p className="text-xs text-slate-500">Direct lines to our sales and technical support department:</p>
+                <h4 className="text-base font-bold text-slate-900">Factory Phones &amp; Fax</h4>
+                <p className="text-xs text-slate-500">Direct lines to Factory Management &amp; Chairman:</p>
                 <div className="flex flex-col gap-1 text-xs sm:text-sm font-medium text-slate-800">
-                  <a href="tel:+201001713508" className="hover:text-sky-600 transition-colors">+20 100 171 3508</a>
-                  <a href="tel:+201012288535" className="hover:text-sky-600 transition-colors">+20 101 228 8535</a>
-                  <a href="tel:+2015411200" className="hover:text-sky-600 transition-colors">+20 15 411 200 (Landline)</a>
+                  <a href="tel:+20554412810" className="hover:text-sky-600 transition-colors">(0020) 0554-412810 / 840</a>
+                  <a href="tel:+201222265119" className="hover:text-sky-600 transition-colors">(0020) 01222265119 (Chairman)</a>
+                  <a href="tel:+201200137373" className="hover:text-sky-600 transition-colors">(0020) 01200137373 (Factory)</a>
+                  <span className="text-slate-600">(0020) 0554-412809 (Fax)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Tanta Chairman Office */}
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 flex items-start gap-4 hover:border-sky-300 hover:shadow-md transition-all">
+              <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <Building size={24} />
+              </div>
+              <div className="space-y-1.5">
+                <h4 className="text-base font-bold text-slate-900">Tanta (Chairman Office)</h4>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  36 Tharwat St. From Botros St., Tanta, Egypt.
+                </p>
+                <div className="flex flex-col gap-1 text-xs sm:text-sm font-medium text-slate-800">
+                  <a href="tel:+201225107465" className="hover:text-sky-600 transition-colors">(0020) 01225107465</a>
+                  <span className="text-slate-600">(0020) 040-3306827 (Fax)</span>
                 </div>
               </div>
             </div>
@@ -155,11 +173,10 @@ function ContactContent() {
                 <Mail size={24} />
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-base font-bold text-slate-900">Electronic Inquiries</h4>
+                <h4 className="text-base font-bold text-slate-900">Official Email</h4>
                 <p className="text-xs text-slate-500">Send RFQs, tender documents, or sample specifications:</p>
                 <div className="flex flex-col gap-1 text-xs sm:text-sm font-medium text-slate-800">
-                  <a href="mailto:info@egypt-pharma.com" className="hover:text-sky-600 transition-colors">info@egypt-pharma.com</a>
-                  <a href="mailto:sales@egypt-pharma.com" className="hover:text-sky-600 transition-colors">sales@egypt-pharma.com</a>
+                  <a href="mailto:abdrabo_ibrahim@yahoo.co.uk" className="hover:text-sky-600 transition-colors">abdrabo_ibrahim@yahoo.co.uk</a>
                 </div>
               </div>
             </div>
@@ -404,7 +421,7 @@ function ContactContent() {
                 10th of Ramadan Manufacturing Facility
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Industrial Zone A6, Plot 86 — GPS Coordinates: 30.236234, 31.747923
+                10th Of Ramadan City - Area A6. Plot 86 — GPS Coordinates: 30.2362323, 31.7477862
               </p>
             </div>
             <div>
@@ -422,7 +439,7 @@ function ContactContent() {
           <div className="h-[400px] w-full bg-slate-100">
             <iframe
               title="Egypt Pharma Factory Location"
-              src="https://maps.google.com/maps?q=30.236234,31.747923&t=m&z=17&output=embed&iwloc=near"
+              src="https://maps.google.com/maps?q=30.2362323,31.7477862&t=m&z=18&output=embed&iwloc=near"
               className="w-full h-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

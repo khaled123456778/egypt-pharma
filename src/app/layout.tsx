@@ -24,6 +24,10 @@ export const metadata: Metadata = {
     "FDA Compliant Caps",
   ],
   authors: [{ name: "Egypt Pharma" }],
+  icons: {
+    icon: "/images/brand/favicon-32x32.png",
+    apple: "/images/brand/logo-6666.png",
+  },
 };
 
 export default function RootLayout({
@@ -33,9 +37,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>" />
-      </head>
       <body className="bg-slate-50 text-slate-800 antialiased font-sans">
         <div id="wrapper" className="flex flex-col min-h-screen">
           <Header />

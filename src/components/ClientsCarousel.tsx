@@ -17,12 +17,13 @@ interface Client {
 
 const clients: Client[] = [
   {
-    id: "eipico",
-    name: "EIPICO",
-    fullName: "Egyptian International Pharmaceutical Industries Co.",
-    initials: "EP",
-    category: "Top Tier Manufacturer",
+    id: "alexandria",
+    name: "Alexandria",
+    fullName: "Alexandria Co. for Pharmaceuticals",
+    initials: "AC",
+    category: "Government & Private Sector",
     color: "#0284c7",
+    logoUrl: "/images/clients/alexandria.jpg",
   },
   {
     id: "pharco",
@@ -35,8 +36,8 @@ const clients: Client[] = [
   },
   {
     id: "october",
-    name: "October Pharma",
-    fullName: "October Pharma Joint Stock Co.",
+    name: "October",
+    fullName: "October Pharma For Pharmaceutical Industries",
     initials: "OP",
     category: "Specialized Formulations",
     color: "#0d9488",
@@ -45,10 +46,11 @@ const clients: Client[] = [
   {
     id: "cid",
     name: "C.I.D.",
-    fullName: "Chemical Industries Development",
+    fullName: "Chemical Industries Development ( C I D )",
     initials: "CID",
     category: "National Pioneer",
     color: "#7c3aed",
+    logoUrl: "/images/clients/cid.jpg",
   },
   {
     id: "misr",
@@ -57,6 +59,43 @@ const clients: Client[] = [
     initials: "MC",
     category: "Public Enterprise Partner",
     color: "#d97706",
+    logoUrl: "/images/clients/misr-co.jpg",
+  },
+  {
+    id: "memphis-ar",
+    name: "ممفيس",
+    fullName: "شركة ممفيس للأدوية والصناعات الكيماوية",
+    initials: "MP",
+    category: "Heritage Leader",
+    color: "#059669",
+    logoUrl: "/images/clients/memphis-ar.jpg",
+  },
+  {
+    id: "eipico",
+    name: "EIPICO",
+    fullName: "Egyptian International Pharmaceutical Industries Co.",
+    initials: "EP",
+    category: "Top Tier Manufacturer",
+    color: "#0284c7",
+    logoUrl: "/images/clients/eipico.jpg",
+  },
+  {
+    id: "amriya",
+    name: "Amriya",
+    fullName: "Amriya Pharmaceutical Industries",
+    initials: "AP",
+    category: "High-Volume Production",
+    color: "#dc2626",
+    logoUrl: "/images/clients/amriya.jpg",
+  },
+  {
+    id: "hikma",
+    name: "HEKMA",
+    fullName: "Hikma Pharmaceuticals (أدوية الحكمة)",
+    initials: "HP",
+    category: "Global Healthcare",
+    color: "#0891b2",
+    logoUrl: "/images/clients/hikma-orig.png",
   },
   {
     id: "memphis",
@@ -65,54 +104,30 @@ const clients: Client[] = [
     initials: "MP",
     category: "Heritage Leader",
     color: "#059669",
-  },
-  {
-    id: "amriya",
-    name: "Amriya",
-    fullName: "Amriya Pharmaceutical Industries (Pharco)",
-    initials: "AP",
-    category: "High-Volume Production",
-    color: "#dc2626",
-    logoUrl: "/images/clients/Amriya-Pharmaceutical-Industries-Egypt-18834-1499339109-og.jpg",
-  },
-  {
-    id: "hikma",
-    name: "Hikma",
-    fullName: "Hikma Pharmaceuticals (أدوية الحكمة)",
-    initials: "HP",
-    category: "Global Healthcare",
-    color: "#0891b2",
-    logoUrl: "/images/clients/hikma-pharma-logo.png",
+    logoUrl: "/images/clients/memphis.png",
   },
   {
     id: "pharaonia",
-    name: "Pharaonia",
+    name: "Pharaonia Pharmaceutical",
     fullName: "Pharaonia Pharmaceuticals (Pharo Pharma)",
     initials: "PP",
     category: "Injectables & Liquids",
     color: "#4f46e5",
-  },
-  {
-    id: "alexandria",
-    name: "Alexandria",
-    fullName: "Alexandria Co. for Pharmaceuticals",
-    initials: "AC",
-    category: "Government & Private Sector",
-    color: "#0284c7",
+    logoUrl: "/images/clients/pharaonia.png",
   },
 ];
 
 export default function ClientsCarousel() {
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 mb-12">
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-5 mb-12">
         {clients.map((client) => (
           <div 
             key={client.id} 
-            className="flex flex-col items-center text-center p-5 rounded-xl border border-slate-200 bg-white hover:border-sky-300 hover:shadow-lg transition-all duration-300 group"
+            className="w-[calc(50%-0.5rem)] sm:w-[205px] flex flex-col items-center text-center p-5 rounded-xl border border-slate-200 bg-white hover:border-sky-300 hover:shadow-lg transition-all duration-300 group"
           >
             <div
-              className="relative w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-lg mb-3.5 border transition-transform duration-300 group-hover:scale-105 overflow-hidden bg-white"
+              className="relative w-20 h-20 rounded-2xl flex items-center justify-center font-bold text-lg mb-3.5 border transition-transform duration-300 group-hover:scale-105 overflow-hidden bg-white"
               style={{
                 borderColor: `${client.color}40`,
                 color: client.color,

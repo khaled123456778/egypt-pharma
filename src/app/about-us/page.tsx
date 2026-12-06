@@ -80,21 +80,47 @@ export default function AboutUsPage() {
               Two Decades of Engineering Trust in Primary Pharmaceutical Packaging
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              <strong>Egypt Pharma for Pharmaceutical Industries Accessories</strong> was established on <strong>June 18th, 2000</strong> as an Egyptian joint-stock company dedicated to localizing high-precision primary packaging and closure systems for the pharmaceutical sector.
+              <strong>Egypt Pharma for Pharmaceutical Industries Accessories</strong> was founded on <strong>18th June 2000</strong> as an Egyptian joint stock co. under <strong>Law 8 of 1997</strong> &amp; is under the control of the <strong>“General Authority for Investment &amp; Free Zones” (GAFI)</strong>.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Operating under the provisions of <strong>Egyptian Investment Guarantees and Incentives Law No. 8 of 1997</strong> and under the direct supervision of the <strong>General Authority for Investment and Free Zones (GAFI)</strong>, our state-of-the-art manufacturing plant is strategically situated in the 10th of Ramadan City Industrial Zone.
+              <strong>Company Capital (Full paid):</strong> EGP 10,000,000.00. Our factory is located at <strong>10th of Ramadan City – Sharkia Governorate – Egypt</strong> (Area A6, Plot 86), with the <strong>Tanta (Chairman Office)</strong> at <strong>36 Tharwat St. From Botros St.</strong>
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Over the last 24 years, Egypt Pharma has evolved from a pioneering closure facility into a national benchmark for primary pharmaceutical packaging, supplying over 80% of Egypt’s leading public and private pharmaceutical laboratories with hermetic, tamper-evident closure solutions.
+              Our factory license is issued by the Egyptian Ministry of Health &amp; Industrial Register from the Industrial Development Authority (IDA). We are also an active member of the <strong>German-Arab Chamber of Industry and Commerce</strong> and the Federation of Egyptian Industries (FEI).
             </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                <span className="block text-[11px] font-semibold text-slate-400 uppercase">Company Capital (Full Paid)</span>
+                <span className="text-base font-extrabold text-slate-900">EGP 10,000,000.00</span>
+              </div>
+              <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                <span className="block text-[11px] font-semibold text-slate-400 uppercase">Tanta (Chairman Office)</span>
+                <span className="text-sm font-bold text-slate-800">36 Tharwat St. From Botros St.</span>
+              </div>
+            </div>
+
+            <div className="relative h-56 sm:h-64 rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+              <Image
+                src="/images/gallery/outside/IMG-20230909-WA0012.jpg"
+                alt="Egypt Pharma Factory Building in 10th of Ramadan City"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-4">
+                <span className="text-xs font-bold text-white">
+                  10th of Ramadan City – Sharkia Governorate – Egypt
+                </span>
+              </div>
+            </div>
 
             <div className="flex items-start gap-4 p-5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-900">
               <ShieldCheck size={28} className="text-emerald-600 shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm">
-                <strong className="block font-bold text-emerald-950 mb-1">Official GAFI &amp; EDA Regulation:</strong>
+                <strong className="block font-bold text-emerald-950 mb-1">Official GAFI, IDA &amp; ISO 9001:2015 Regulation:</strong>
                 <p className="text-emerald-800 leading-relaxed">
-                  Regulated under Egyptian Investment Law No. 8 of 1997. Certified compliance with Egyptian Drug Authority (EDA) packaging standards and national manufacturing codes.
+                  Regulated under Egyptian Investment Law No. 8 of 1997. Certified compliance with Egyptian Ministry of Health, IDA, and ISO 9001:2015 Quality Management System standards.
                 </p>
               </div>
             </div>
@@ -259,7 +285,7 @@ export default function AboutUsPage() {
               </div>
 
               {/* Quick Document Switchers */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-lg justify-center">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 w-full max-w-xl justify-center">
                 <button
                   type="button"
                   onClick={() => setSelectedCert({
@@ -308,6 +334,72 @@ export default function AboutUsPage() {
                 >
                   FEI Chamber
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert({
+                    title: "ISO 9001:2015 Quality Management System",
+                    titleAr: "شهادة الأيزو (ISO 9001:2015) - جهة المنح OSS MIDDLE EAST",
+                    image: "/images/certificates/iso-9001-2015.jpg",
+                    meta: "Issued February 28, 2023 • OSS Middle East"
+                  })}
+                  className="py-1.5 px-2 rounded-lg bg-sky-900/70 hover:bg-sky-800 text-[11px] font-semibold text-sky-200 hover:text-white border border-sky-700 text-center transition-colors col-span-2 sm:col-span-1"
+                >
+                  ISO 9001:2015
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            DEDICATED SECTION: ISO 9001:2015 QUALITY CERTIFICATE (FROM ORIGINAL SITE)
+            ========================================================================= */}
+        <section id="iso-certificate" className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-md">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                ISO 9001:2015 Accredited • February 28, 2023
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Bright Spots in the Career of Egypt Pharma — ISO 9001:2015
+              </h2>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200" dir="rtl">
+                <strong>نقط مُضيئة في مسيرة إيجيبت فارما:</strong> تم حصول الشركة على شهادة الأيزو (ISO 9001:2015) الخاصة بنظام إدارة الجودة، وذلك لتطبيقها المعايير الدولية في مجال إنتاج مستلزمات الصناعات الدوائية، وذلك في <strong>28 فبراير 2023 م</strong>، من خلال شركة <strong>OSS MIDDLE EAST</strong> الجهة المانحة لشهادات مطابقة نظام إدارة الجودة.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                <strong>Bright Spots In The career of Egypt Pharma:</strong> The Company obtained ISO certificate (<strong>ISO 9001:2015</strong>) on <strong>February 28, 2023</strong>, through <strong>OSS MIDDLE EAST</strong>, to Egypt Pharma For Pharmaceutical Industries Accessories.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedCert({
+                  title: "ISO 9001:2015 Quality Management System Certificate",
+                  titleAr: "شهادة الأيزو ISO 9001:2015 - شركة مصر فارما لمستلزمات الصناعات الدوائية",
+                  image: "/images/certificates/iso-9001-2015.jpg",
+                  meta: "Issued February 28, 2023 through OSS MIDDLE EAST"
+                })}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-pharma-blue hover:bg-pharma-navy text-white font-semibold text-sm transition-all shadow-md"
+              >
+                <Maximize2 size={16} />
+                <span>View ISO 9001:2015 Certificate</span>
+              </button>
+            </div>
+            <div className="lg:col-span-5 flex justify-center">
+              <div
+                onClick={() => setSelectedCert({
+                  title: "ISO 9001:2015 Quality Management System Certificate",
+                  titleAr: "شهادة الأيزو ISO 9001:2015 - شركة مصر فارما لمستلزمات الصناعات الدوائية",
+                  image: "/images/certificates/iso-9001-2015.jpg",
+                  meta: "Issued February 28, 2023 through OSS MIDDLE EAST"
+                })}
+                className="relative group cursor-pointer w-full max-w-sm h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 hover:border-sky-400 shadow-lg transition-all"
+              >
+                <Image
+                  src="/images/certificates/iso-9001-2015.jpg"
+                  alt="Egypt Pharma ISO 9001:2015 Quality Certificate"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
             </div>
           </div>
@@ -382,7 +474,7 @@ export default function AboutUsPage() {
                 href="/gallery"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition-all shadow-md"
               >
-                <span>View All 18 Facility Photos</span>
+                <span>View Complete Facility Gallery</span>
                 <ArrowRight size={16} />
               </Link>
             </div>

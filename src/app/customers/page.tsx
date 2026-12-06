@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRight, Building2, CheckCircle2, Award, ShieldCheck, Truck, BarChart3 } from "lucide-react";
+import Image from "next/image";
+import { ChevronRight, Building2, CheckCircle2, Globe, ShieldCheck, Truck, BarChart3, MapPin } from "lucide-react";
 
 interface ClientPartner {
   name: string;
@@ -137,18 +138,59 @@ export default function CustomersPage() {
           </div>
         </section>
 
-        {/* Intro Section */}
+        {/* Intro Section (Egyptian Market) */}
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-3">
-            Long-Standing Partnerships
+            Egyptian Market
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
             The Preferred Closure Partner for Egypt’s Pharmaceutical Leaders
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Since our establishment in 2000, Egypt Pharma has built deep-rooted relationships with the country’s largest pharmaceutical manufacturing facilities. Our customers trust our consistent dimensional accuracy, European raw material purity, and reliable supply continuity.
+            We are the main supplier for most of the big pharmaceutical companies of the public sector (The Holding Co. For Medicine) as well as many of private &amp; joint venture companies.
           </p>
         </div>
+
+        {/* Partner Logos Showcase */}
+        <section className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-6 text-center">
+            Official Logos of Our Pharmaceutical Partners
+          </h3>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
+            {[
+              { id: "logo-alexandria", name: "Alexandria Co.", src: "/images/clients/alexandria.jpg" },
+              { id: "logo-pharco", name: "PHARCO", src: "/images/clients/Pharco_-Logo.jpg" },
+              { id: "logo-october", name: "October Pharma", src: "/images/clients/October-Pharma_logo.png" },
+              { id: "logo-cid", name: "C.I.D.", src: "/images/clients/cid.jpg" },
+              { id: "logo-misr", name: "Misr Co.", src: "/images/clients/misr-co.jpg" },
+              { id: "logo-memphis-ar", name: "ممفيس", src: "/images/clients/memphis-ar.jpg" },
+              { id: "logo-eipico", name: "EIPICO", src: "/images/clients/eipico.jpg" },
+              { id: "logo-amriya", name: "Amriya", src: "/images/clients/amriya.jpg" },
+              { id: "logo-hekma", name: "HEKMA", src: "/images/clients/hikma-orig.png" },
+              { id: "logo-memphis", name: "Memphis", src: "/images/clients/memphis.png" },
+              { id: "logo-pharaonia", name: "Pharaonia", src: "/images/clients/pharaonia.png" },
+              { id: "logo-gomhouria", name: "El Gomhouria Co.", src: "/images/clients/el-gomhouria.jpg" },
+            ].map((logo) => (
+              <div
+                key={logo.id}
+                className="w-[125px] sm:w-[140px] p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-sky-300 hover:shadow-md transition-all flex flex-col items-center gap-2"
+              >
+                <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-white border border-slate-100">
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    fill
+                    sizes="64px"
+                    className="object-contain p-1"
+                  />
+                </div>
+                <span className="text-[11px] font-bold text-slate-700 text-center leading-tight">
+                  {logo.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Clients Directory Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -179,6 +221,95 @@ export default function CustomersPage() {
             </article>
           ))}
         </div>
+
+        {/* Complete 20 Partners in Egypt Directory Table (Exact Original Site Match) */}
+        <section className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
+          <div className="mb-6">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
+              Complete Partner Register
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Our Partners In Egypt
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {[
+              { id: "p-1", company: "Egyptian International Pharmaceutical Industries ( EIPICO ).", city: "10th Of Ramadan" },
+              { id: "p-2", company: "Misr Co. For Pharmaceutical Industries.", city: "Abu Zaabal" },
+              { id: "p-3", company: "Memphis Co. For Pharmaceutical & Chemical Industries.", city: "Cairo" },
+              { id: "p-4", company: "Amriya Pharmaceutical Industries.", city: "Alexandria" },
+              { id: "p-5", company: "Alexandria Co. For Pharmaceuticals.", city: "Alexandria" },
+              { id: "p-6", company: "Pharaonia Pharmaceuticals - Borg El Arab.", city: "Alexandria" },
+              { id: "p-7", company: "October Pharma For Pharmaceutical Industries.", city: "6th Of October" },
+              { id: "p-8", company: "Upper Egypt For Pharmaceutical Industries ( SEDICO ).", city: "6th Of October" },
+              { id: "p-9", company: "Pharco Pharmaceutical Co.", city: "Alexandria" },
+              { id: "p-10", company: "Hekma For Pharmaceutical Industries.", city: "Bani Sweif" },
+              { id: "p-11", company: "Arab company For Chemicals , Perfumes and Medicines ( SWANCO )", city: "Cairo" },
+              { id: "p-12", company: "Chemica Co.", city: "10th Of Ramadan" },
+              { id: "p-13", company: "Pharco B International ( Borg - Elarab )", city: "Alexandria" },
+              { id: "p-14", company: "Egyphar. Co.", city: "Alobour" },
+              { id: "p-15", company: "Acdima Co.", city: "6th Of October" },
+              { id: "p-16", company: "Sunpharma Co.", city: "6th Of October" },
+              { id: "p-17", company: "Advocure", city: "Cairo" },
+              { id: "p-18", company: "El Gomhouria Co. For Drugs", city: "Alsawah st. - Cairo" },
+              { id: "p-19", company: "Egyption Group for Pharmaceutical Industries (EGPI)", city: "Alobour" },
+              { id: "p-20", company: "Tag Pharma", city: "Nasr City - Cairo" },
+            ].map((row, idx) => (
+              <div
+                key={row.id}
+                className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="w-6 h-6 rounded-full bg-sky-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold text-slate-800">
+                    {row.company}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full shrink-0">
+                  <MapPin size={11} />
+                  <span>{row.city}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Export Business Section (Exact Original Site Match) */}
+        <section className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 to-sky-950 text-white border border-slate-800 shadow-xl">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center border border-sky-400/30">
+              <Globe size={22} />
+            </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 block">
+                Regional &amp; International Reach
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Export Business</h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+              <div className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                Kingdom of Saudi Arabia (KSA)
+              </div>
+              <h3 className="text-lg font-bold text-white">Jeddah Oils Factory Company</h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                We had 1st shipment to Jeddah – KSA, on March 2009, to one of the famous oil factories in KSA, called “Jeddah Oils Factory Company”, followed by orders in 2012 &amp; 2013.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+              <div className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                Republic of Sudan
+              </div>
+              <h3 className="text-lg font-bold text-white">El Nasr Co. for Export &amp; Import</h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Export to Sudan through El Nasr Co. for export &amp; import — total Qty <strong>1,620,000 caps</strong> across two orders in 2016 and one order in 2019.
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* Partnership Assurance Section */}
         <section className="pt-6">
@@ -240,10 +371,10 @@ export default function CustomersPage() {
               Inquire Now
             </Link>
             <a 
-              href="tel:+201001713508" 
+              href="tel:+201200137373" 
               className="w-full sm:w-auto text-center justify-center px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/20 font-medium text-sm transition-all"
             >
-              Call Commercial Dept
+              Call Factory Dept
             </a>
           </div>
         </section>

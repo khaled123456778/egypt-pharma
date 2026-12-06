@@ -78,9 +78,9 @@ const SEARCH_ITEMS: SearchItem[] = [
     id: "gal-1",
     title: "Factory & Safety Photo Gallery",
     category: "Facility",
-    description: "18 Authentic high-resolution photos of our production lines, cleanrooms, and safety infrastructure.",
+    description: "Complete archive of our factory exterior facades, production lines, cleanrooms, and safety infrastructure.",
     href: "/gallery",
-    tags: ["gallery", "photos", "factory", "cleanroom", "صور", "المصنع", "معرض"],
+    tags: ["gallery", "photos", "factory", "cleanroom", "صور", "المصنع", "معرض", "واجهات"],
   },
   {
     id: "gal-2",
@@ -121,6 +121,14 @@ const SEARCH_ITEMS: SearchItem[] = [
     description: "Federation of Egyptian Industries certified chamber registration for pharmaceutical packaging.",
     href: "/gallery",
     tags: ["chamber", "fei", "اتحاد", "الصناعات", "غرفة", "عضوية"],
+  },
+  {
+    id: "doc-4",
+    title: "ISO 9001:2015 Quality Management Certificate",
+    category: "Document",
+    description: "Certified on February 28, 2023 through OSS Middle East for pharmaceutical packaging standards.",
+    href: "/about-us#iso-certificate",
+    tags: ["iso", "9001", "2015", "oss", "quality", "ايزو", "الجودة"],
   },
   {
     id: "comp-1",
@@ -256,8 +264,8 @@ export default function Header() {
             <Link href="/" className="flex items-center gap-3.5 group" aria-label="Egypt Pharma Home">
               <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-slate-200/80 shadow-sm bg-white shrink-0 group-hover:scale-105 transition-transform">
                 <Image
-                  src="/images/brand/logo-original.jpg"
-                  alt="Egypt Pharma Official Logo"
+                  src="/images/brand/cropped-logo-6666.jpg"
+                  alt="Egypt Pharma"
                   fill
                   sizes="48px"
                   className="object-contain p-0.5"
@@ -367,8 +375,14 @@ export default function Header() {
       >
         <div className="flex items-center justify-between pb-5 border-b border-slate-100 mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-pharma-navy to-pharma-sky flex items-center justify-center text-white font-bold text-sm">
-              EP
+            <div className="relative w-8 h-8 rounded-md overflow-hidden border border-slate-200 bg-white shrink-0">
+              <Image
+                src="/images/brand/cropped-logo-6666.jpg"
+                alt="Egypt Pharma"
+                fill
+                sizes="32px"
+                className="object-contain p-0.5"
+              />
             </div>
             <span className="font-bold text-base text-pharma-dark">
               Egypt Pharma
@@ -521,7 +535,7 @@ export default function Header() {
                       onClick={() => setSearchQuery("Gallery")}
                       className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors flex items-center gap-1.5"
                     >
-                      <Factory size={13} /> <span>18 Factory Photos</span>
+                      <Factory size={13} /> <span>Complete Factory Gallery</span>
                     </button>
                     <button
                       onClick={() => setSearchQuery("IDA")}
