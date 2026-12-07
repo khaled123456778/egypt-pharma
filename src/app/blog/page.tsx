@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ChevronLeft, Search, Calendar, User, Tag, ArrowRight, X, BookOpen, Share2 } from "lucide-react";
 import { ARCHIVED_BLOG_POSTS, BlogPost } from "@/data/blogArchiveData";
+import Reveal from "@/components/Reveal";
 
 const BLOG_POSTS: BlogPost[] = [
   {
@@ -346,7 +347,7 @@ export default function BlogPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {paginatedPosts.map((post) => (
-                <article key={post.id} className="flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden hover:shadow-xl hover:border-sky-300 transition-all duration-300">
+                <article key={post.id} className="flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden hover:shadow-xl hover:border-sky-300 hover:-translate-y-1 transition-all duration-300">
                   <div
                     className="relative h-48 flex flex-col justify-end p-5 text-white overflow-hidden group"
                     style={{ background: post.bgGradient }}

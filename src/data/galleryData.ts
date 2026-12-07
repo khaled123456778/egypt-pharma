@@ -102,6 +102,27 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     ]
   },
   {
+    "id": "cert-ep-closures-emblem",
+    "title": "Egypt Pharma (EP) Certified Closures & Partner Emblem",
+    "titleAr": "شعار إيجيبت فارما (EP) للأغطية الدوائية المعتمدة لشركات الأدوية",
+    "category": "certifications",
+    "categoryLabel": "Official Licenses & IDA Accreditation",
+    "categoryLabelAr": "التراخيص الرسمية والاعتماد والجودة",
+    "desc": "Official Egypt Pharma (EP) emblem crafted from printed 28*18 mm pharmaceutical closures supplied to leading Egyptian pharma companies.",
+    "descAr": "لوحة شعار إيجيبت فارما (EP) المصممة من الأغطية الدوائية المطبوعة المعتمدة لكبرى شركات الأدوية المصرية.",
+    "fullDesc": "Iconic Egypt Pharma (EP) visual emblem showcasing authentic printed Aluminium P.P. Caps (28*18 mm) manufactured under ISO 9001:2015, IDA, Ministry of Health, and FDA compliance for Egypt's leading pharmaceutical companies.",
+    "fullDescAr": "تصميم شعار شركة مصر فارما (EP) باستخدام أغطية الألومنيوم الدوائية المطبوعة فعلياً لشركاء النجاح من شركات الأدوية المصرية وفق اعتمادات الأيزو ووزارة الصحة وهيئة التنمية الصناعية.",
+    "imageUrl": "/images/hero/orig-slide-3.jpg",
+    "thumbUrl": "/images/hero/orig-slide-3.jpg",
+    "badge": "Certified EP Emblem",
+    "location": "10th of Ramadan City, Area A6, Plot 86",
+    "standards": [
+      "ISO 9001:2015",
+      "FDA & EP Compliant",
+      "Certified Partner Closures"
+    ]
+  },
+  {
     "id": "disinfection-15",
     "title": "Cleanroom Disinfection & Sterilization #15",
     "titleAr": "عمليات تطهير وتعقيم خطوط الإنتاج #15",

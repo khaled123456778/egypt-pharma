@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, Maximize2, X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 interface FacadePhoto {
   id: string;
@@ -85,6 +86,7 @@ export default function FactoryFacadesSection() {
   return (
     <section className="py-16 sm:py-20 bg-white border-b border-slate-200" id="factory-facades">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold mb-3 border border-sky-200">
@@ -120,6 +122,7 @@ export default function FactoryFacadesSection() {
             </Link>
           </div>
         </div>
+        </Reveal>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {visiblePhotos.map((photo, idx) => (
@@ -127,7 +130,7 @@ export default function FactoryFacadesSection() {
               key={photo.id}
               type="button"
               onClick={() => setSelectedIndex(idx)}
-              className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all duration-300 text-left aspect-[4/3]"
+              className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1 transition-all duration-300 text-left aspect-[4/3]"
             >
               <Image
                 src={photo.src}

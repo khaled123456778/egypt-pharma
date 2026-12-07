@@ -115,6 +115,15 @@ const clients: Client[] = [
     color: "#4f46e5",
     logoUrl: "/images/clients/pharaonia.png",
   },
+  {
+    id: "sedico",
+    name: "SEDICO",
+    fullName: "Upper Egypt For Pharmaceutical Industries (SEDICO)",
+    initials: "SD",
+    category: "Strategic Pharma Leader",
+    color: "#1e3a5f",
+    logoUrl: "/images/clients/sedico.jpg",
+  },
 ];
 
 export default function ClientsCarousel() {
@@ -124,8 +133,12 @@ export default function ClientsCarousel() {
         {clients.map((client) => (
           <div 
             key={client.id} 
-            className="w-[calc(50%-0.5rem)] sm:w-[205px] flex flex-col items-center text-center p-5 rounded-xl border border-slate-200 bg-white hover:border-sky-300 hover:shadow-lg transition-all duration-300 group"
+            className="w-[calc(50%-0.5rem)] sm:w-[205px] relative overflow-hidden flex flex-col items-center text-center p-5 pt-6 rounded-2xl border border-slate-200 bg-white hover:border-sky-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
           >
+            <span
+              className="absolute top-0 left-0 right-0 h-1 opacity-80 group-hover:opacity-100 transition-opacity"
+              style={{ backgroundColor: client.color }}
+            />
             <div
               className="relative w-20 h-20 rounded-2xl flex items-center justify-center font-bold text-lg mb-3.5 border transition-transform duration-300 group-hover:scale-105 overflow-hidden bg-white"
               style={{

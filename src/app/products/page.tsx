@@ -4,16 +4,17 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  ChevronRight, 
-  ArrowRight, 
-  ShieldCheck, 
-  Layers, 
-  FileText, 
-  CheckCircle2, 
-  X, 
-  Download 
+import {
+  ChevronRight,
+  ArrowRight,
+  ShieldCheck,
+  Layers,
+  FileText,
+  CheckCircle2,
+  X,
+  Download
 } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 interface ProductTDS {
   id: string;
@@ -170,6 +171,7 @@ export default function ProductsPage() {
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
         {/* European Raw Materials Highlight */}
+        <Reveal>
         <section className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-3xl">
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
@@ -208,6 +210,7 @@ export default function ProductsPage() {
             </Link>
           </div>
         </section>
+        </Reveal>
 
         {/* Product Catalog Cards */}
         <div className="space-y-12">

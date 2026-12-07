@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import { 
   ChevronRight, 
   Building2, 
@@ -71,6 +72,7 @@ export default function AboutUsPage() {
 
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* Intro Story & Timeline Grid */}
+        <Reveal>
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7 space-y-5">
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
@@ -174,6 +176,7 @@ export default function AboutUsPage() {
             </div>
           </div>
         </section>
+        </Reveal>
 
         {/* =========================================================================
             FEATURED ACCREDITATION: INDUSTRIAL DEVELOPMENT AUTHORITY (IDA) CERTIFICATE

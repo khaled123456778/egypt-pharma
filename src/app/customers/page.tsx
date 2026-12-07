@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, Building2, CheckCircle2, Globe, ShieldCheck, Truck, BarChart3, MapPin } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 interface ClientPartner {
   name: string;
@@ -119,6 +120,7 @@ export default function CustomersPage() {
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
         {/* Partnership Metrics Banner */}
+        <Reveal>
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 text-center shadow-sm">
             <h3 className="text-3xl sm:text-4xl font-black text-sky-600 mb-1">24+</h3>
@@ -132,11 +134,12 @@ export default function CustomersPage() {
             <h3 className="text-3xl sm:text-4xl font-black text-purple-600 mb-1">100%</h3>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">Batch Release Rate</p>
           </div>
-          <div className="p-6 rounded-2xl bg-white border border-slate-200 text-center shadow-sm">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
             <h3 className="text-3xl sm:text-4xl font-black text-amber-600 mb-1">250M+</h3>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">Annual Closures Delivered</p>
           </div>
         </section>
+        </Reveal>
 
         {/* Intro Section (Egyptian Market) */}
         <div className="text-center max-w-3xl mx-auto">
@@ -169,6 +172,7 @@ export default function CustomersPage() {
               { id: "logo-hekma", name: "HEKMA", src: "/images/clients/hikma-orig.png" },
               { id: "logo-memphis", name: "Memphis", src: "/images/clients/memphis.png" },
               { id: "logo-pharaonia", name: "Pharaonia", src: "/images/clients/pharaonia.png" },
+              { id: "logo-sedico", name: "SEDICO", src: "/images/clients/sedico.jpg" },
               { id: "logo-gomhouria", name: "El Gomhouria Co.", src: "/images/clients/el-gomhouria.jpg" },
             ].map((logo) => (
               <div

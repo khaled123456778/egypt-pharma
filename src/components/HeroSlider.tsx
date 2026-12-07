@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight, ShieldCheck, Award, Factory } from "lucide-react";
 
 interface SlideData {
@@ -15,6 +16,7 @@ interface SlideData {
   secondaryCta: { text: string; href: string };
   bgGradient: string;
   bgImage: string;
+  isEmblemSlide?: boolean;
   accentColor: string;
 }
 
@@ -29,8 +31,8 @@ const slides: SlideData[] = [
       "Egyptian joint stock company under Law 8 of 1997, producing world-class Aluminium P.P. Caps (28*18 mm), FDA-compliant Polyethylene Liners, and Polypropylene Plastic Closures.",
     primaryCta: { text: "Read more", href: "/about-us" },
     secondaryCta: { text: "View Products", href: "/products" },
-    bgGradient: "radial-gradient(circle at 20% 50%, rgba(15, 23, 42, 0.80) 0%, rgba(11, 19, 43, 0.88) 100%)",
-    bgImage: "/images/hero/orig-slide-1.jpg",
+    bgGradient: "linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.42) 55%, rgba(15, 23, 42, 0.18) 100%)",
+    bgImage: "/images/hero/hero-factory-facade.jpg",
     accentColor: "#357cbd",
   },
   {
@@ -43,7 +45,7 @@ const slides: SlideData[] = [
       "Trusted primary packaging supplier for Egypt's leading pharmaceutical companies including EIPICO, Pharco, October Pharma, CID, Memphis, Hikma, and Amriya.",
     primaryCta: { text: "Read more", href: "/customers" },
     secondaryCta: { text: "Contact Us", href: "/contact" },
-    bgGradient: "radial-gradient(circle at 80% 50%, rgba(15, 23, 42, 0.80) 0%, rgba(13, 148, 136, 0.85) 100%)",
+    bgGradient: "linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(13, 148, 136, 0.42) 55%, rgba(15, 23, 42, 0.22) 100%)",
     bgImage: "/images/hero/orig-slide-2.jpg",
     accentColor: "#38bdf8",
   },
@@ -57,21 +59,15 @@ const slides: SlideData[] = [
       "Raw materials (Aluminium Sheets & Liners/Gaskets) imported from top European sources mainly Germany & France, processed under strict cleanroom & safety standards.",
     primaryCta: { text: "Read more", href: "/products" },
     secondaryCta: { text: "Factory Gallery", href: "/gallery" },
-    bgGradient: "radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.78) 0%, rgba(43, 108, 176, 0.85) 100%)",
+    bgGradient: "linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #0f172a 100%)",
     bgImage: "/images/hero/orig-slide-3.jpg",
+    isEmblemSlide: true,
     accentColor: "#60a5fa",
   },
 ];
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
 
   const prevSlide = () => {
     setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
@@ -85,80 +81,107 @@ export default function HeroSlider() {
 
   return (
     <div
-      className="relative min-h-[580px] md:min-h-[640px] flex items-center overflow-hidden bg-slate-950 text-white"
+      className="relative min-h-[540px] sm:min-h-[600px] md:min-h-[640px] flex items-center overflow-hidden bg-slate-950 text-white"
       role="region"
       aria-label="Homepage Feature Showcase"
     >
-      {/* Background Visual Layer with Real Photography Backdrop */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        {slides.map((s, idx) => (
-          <div
-            key={s.id}
-            className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out ${
-              idx === current ? "opacity-100 scale-100" : "opacity-0 scale-105 pointer-events-none"
-            }`}
-            style={{
-              backgroundImage: `url(${s.bgImage})`,
-              transitionProperty: "opacity, transform",
-            }}
-          >
-            {/* Dark contrast gradient overlay */}
-            <div 
-              className="absolute inset-0"
-              style={{
-                background: s.bgGradient,
-              }}
+      {/* Background Visual Layer with Crisp Next/Image Backdrop */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        {slides.map((s, idx) =>
+          s.isEmblemSlide ? (
+            <div
+              key={s.id}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                idx === current ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+              style={{ background: s.bgGradient }}
             />
-            {/* Subtle grid pattern for modern touch */}
-            <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
-          </div>
-        ))}
+          ) : (
+            <div
+              key={s.id}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                idx === current ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <Image
+                src={s.bgImage}
+                alt={s.title}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className={`object-cover object-center ${idx === current ? "animate-ken-burns" : ""}`}
+              />
+            </div>
+          )
+        )}
       </div>
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-        <div className="max-w-3xl animate-fadeIn" key={activeSlide.id}>
-          {/* Badge */}
-          <div 
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6 border bg-slate-900/60 backdrop-blur-md transition-all shadow-sm"
-            style={{ borderColor: activeSlide.accentColor }}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div
+            className={`${
+              activeSlide.isEmblemSlide ? "lg:col-span-7" : "lg:col-span-8 max-w-2xl"
+            } rounded-3xl bg-slate-950/60 backdrop-blur-md border border-white/20 p-6 sm:p-8 md:p-9 animate-fadeIn`}
+            key={activeSlide.id}
           >
-            <span style={{ color: activeSlide.accentColor }}>{activeSlide.badgeIcon}</span>
-            <span className="text-slate-200">{activeSlide.badge}</span>
+            {/* Badge */}
+            <div 
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-5 border bg-slate-900/70 backdrop-blur-md transition-all"
+              style={{ borderColor: activeSlide.accentColor }}
+            >
+              <span style={{ color: activeSlide.accentColor }}>{activeSlide.badgeIcon}</span>
+              <span className="text-slate-100">{activeSlide.badge}</span>
+            </div>
+
+            {/* Title */}
+            <h1 className="font-bree text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight mb-4">
+              {activeSlide.title}{" "}
+              <span className="block sm:inline text-sky-300">
+                {activeSlide.highlight}
+              </span>
+            </h1>
+
+            {/* Description */}
+            <p className="text-sm sm:text-base md:text-lg text-slate-100 leading-relaxed mb-7">
+              {activeSlide.description}
+            </p>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+              <Link
+                href={activeSlide.primaryCta.href}
+                className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border-2 border-white font-bold text-sm sm:text-base transition-all duration-200"
+              >
+                <span>{activeSlide.primaryCta.text}</span>
+                <ArrowRight size={18} />
+              </Link>
+              <Link
+                href={activeSlide.secondaryCta.href}
+                className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-pharma-blue hover:bg-pharma-navy text-white font-semibold text-sm sm:text-base transition-all duration-200"
+              >
+                <span>{activeSlide.secondaryCta.text}</span>
+              </Link>
+            </div>
           </div>
 
-          {/* Title */}
-          <h1 className="font-bree text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
-            {activeSlide.title}{" "}
-            <span className="block sm:inline" style={{ color: activeSlide.accentColor }}>
-              {activeSlide.highlight}
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed max-w-2xl mb-8">
-            {activeSlide.description}
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 mb-10 w-full sm:w-auto">
-            <Link
-              href={activeSlide.primaryCta.href}
-              className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-transparent hover:bg-white/15 text-white border-2 border-white font-bold text-sm sm:text-base shadow-lg transition-all duration-200"
-            >
-              <span>{activeSlide.primaryCta.text}</span>
-              <ArrowRight size={18} />
-            </Link>
-            <Link
-              href={activeSlide.secondaryCta.href}
-              className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-pharma-blue hover:bg-pharma-navy text-white font-semibold text-sm sm:text-base shadow-lg transition-all duration-200"
-            >
-              <span>{activeSlide.secondaryCta.text}</span>
-            </Link>
-          </div>
+          {activeSlide.isEmblemSlide && (
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-[340px] lg:h-[340px] rounded-full bg-white p-2 border-4 border-sky-400/60 shadow-2xl overflow-hidden animate-float">
+                <Image
+                  src={activeSlide.bgImage}
+                  alt="Egypt Pharma Certified Closures Emblem"
+                  fill
+                  sizes="(max-width: 640px) 224px, (max-width: 1024px) 288px, 340px"
+                  className="object-contain p-1"
+                  priority
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Slider Controls (Arrows + Dots + Counter) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+        <div className="mt-8 inline-flex w-full sm:w-auto items-center justify-between gap-6 px-4 py-2.5 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15">
           <div className="flex items-center gap-2">
             <button
               type="button"

@@ -20,6 +20,7 @@ import {
 import HeroSlider from "@/components/HeroSlider";
 import ClientsCarousel from "@/components/ClientsCarousel";
 import FactoryFacadesSection from "@/components/FactoryFacadesSection";
+import Reveal from "@/components/Reveal";
 
 export default function HomePage() {
   const latestArticles = [
@@ -69,10 +70,57 @@ export default function HomePage() {
       <HeroSlider />
 
       {/* =========================================================================
+          ACCREDITATION & CAPACITY TRUST BAR
+          ========================================================================= */}
+      <section className="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white border-b border-slate-800">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <Reveal delay={0} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300">
+              <div className="w-10 h-10 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                <Award size={20} />
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-extrabold text-white">Since 2000</div>
+                <div className="text-[11px] text-slate-300">GAFI &amp; IDA Licensed</div>
+              </div>
+            </Reveal>
+            <Reveal delay={80} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300">
+              <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <ShieldCheck size={20} />
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-extrabold text-white">ISO 9001:2015</div>
+                <div className="text-[11px] text-slate-300">FDA &amp; EP Compliant</div>
+              </div>
+            </Reveal>
+            <Reveal delay={160} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300">
+              <div className="w-10 h-10 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
+                <Factory size={20} />
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-extrabold text-white">1.45M+ / Day</div>
+                <div className="text-[11px] text-slate-300">Aluminium &amp; PP Caps</div>
+              </div>
+            </Reveal>
+            <Reveal delay={240} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300">
+              <div className="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                <Layers size={20} />
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-extrabold text-white">Germany &amp; France</div>
+                <div className="text-[11px] text-slate-300">100% European Materials</div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           SECTION 2: WHO WE ARE
           ========================================================================= */}
       <section className="py-16 sm:py-20 bg-slate-100/60 border-b border-slate-200" id="who-we-are">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <span className="inline-block text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-3">
@@ -159,6 +207,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 

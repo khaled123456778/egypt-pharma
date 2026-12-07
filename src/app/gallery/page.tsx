@@ -22,6 +22,7 @@ import {
   Search
 } from "lucide-react";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/galleryData";
+import Reveal from "@/components/Reveal";
 
 export default function GalleryPage() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -248,7 +249,7 @@ export default function GalleryPage() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="group cursor-pointer rounded-2xl bg-white border border-slate-200 overflow-hidden hover:shadow-2xl hover:border-sky-300 transition-all duration-300 flex flex-col"
+              className="group cursor-pointer rounded-2xl bg-white border border-slate-200 overflow-hidden hover:shadow-2xl hover:border-sky-300 hover:-translate-y-1 transition-all duration-300 flex flex-col"
               onClick={() => setSelectedItem(item)}
               role="button"
               tabIndex={0}
@@ -260,13 +261,17 @@ export default function GalleryPage() {
               }}
             >
               {/* Photo Display */}
-              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
+              <div className={`relative h-64 sm:h-72 w-full overflow-hidden ${item.category === "certifications" ? "bg-white" : "bg-slate-900"}`}>
                 <Image
                   src={item.imageUrl}
                   alt={item.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className={`${
+                    item.category === "certifications"
+                      ? "object-contain p-3"
+                      : "object-cover object-center"
+                  } group-hover:scale-105 transition-transform duration-500 ease-out`}
                   loading="lazy"
                 />
                 
