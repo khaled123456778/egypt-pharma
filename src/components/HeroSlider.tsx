@@ -121,20 +121,20 @@ export default function HeroSlider() {
           <div
             className={`${
               activeSlide.isEmblemSlide ? "lg:col-span-7" : "lg:col-span-8 max-w-2xl"
-            } rounded-3xl bg-slate-950/60 backdrop-blur-md border border-white/20 p-6 sm:p-8 md:p-9 animate-fadeIn`}
+            } animate-fadeIn`}
             key={activeSlide.id}
           >
             {/* Badge */}
             <div 
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-5 border bg-slate-900/70 backdrop-blur-md transition-all"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-5 border bg-slate-900/45 backdrop-blur-sm transition-all"
               style={{ borderColor: activeSlide.accentColor }}
             >
               <span style={{ color: activeSlide.accentColor }}>{activeSlide.badgeIcon}</span>
-              <span className="text-slate-100">{activeSlide.badge}</span>
+              <span className="text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">{activeSlide.badge}</span>
             </div>
 
             {/* Title */}
-            <h1 className="font-bree text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight mb-4">
+            <h1 className="font-bree text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
               {activeSlide.title}{" "}
               <span className="block sm:inline text-sky-300">
                 {activeSlide.highlight}
@@ -142,7 +142,7 @@ export default function HeroSlider() {
             </h1>
 
             {/* Description */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-100 leading-relaxed mb-7">
+            <p className="text-sm sm:text-base md:text-lg text-white font-medium leading-relaxed mb-7 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
               {activeSlide.description}
             </p>
 
@@ -150,14 +150,14 @@ export default function HeroSlider() {
             <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
               <Link
                 href={activeSlide.primaryCta.href}
-                className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border-2 border-white font-bold text-sm sm:text-base transition-all duration-200"
+                className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-slate-950/35 hover:bg-slate-950/55 text-white border-2 border-white font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200"
               >
                 <span>{activeSlide.primaryCta.text}</span>
                 <ArrowRight size={18} />
               </Link>
               <Link
                 href={activeSlide.secondaryCta.href}
-                className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-pharma-blue hover:bg-pharma-navy text-white font-semibold text-sm sm:text-base transition-all duration-200"
+                className="font-montserrat w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-pharma-blue hover:bg-pharma-navy text-white font-semibold text-sm sm:text-base shadow-md transition-all duration-200"
               >
                 <span>{activeSlide.secondaryCta.text}</span>
               </Link>
@@ -181,7 +181,7 @@ export default function HeroSlider() {
         </div>
 
         {/* Slider Controls (Arrows + Dots + Counter) */}
-        <div className="mt-8 inline-flex w-full sm:w-auto items-center justify-between gap-6 px-4 py-2.5 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15">
+        <div className="mt-8 inline-flex w-full sm:w-auto items-center justify-between gap-6 px-4 py-2 rounded-full bg-slate-950/35 backdrop-blur-sm border border-white/15">
           <div className="flex items-center gap-2">
             <button
               type="button"
